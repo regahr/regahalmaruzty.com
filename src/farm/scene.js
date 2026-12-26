@@ -19,7 +19,7 @@ export const createScene = (L, onLost, onSlow) => { const HERE = { y: 0, id: 0 }
     // where the page is, and how fast the picture follows it: at once while you glide along a tall card, so the paper sticks to the finger
     goal: w => frozen !== null ? frozen : clamp(w, 0, L.end), follow(goal, y) { for (const g of inside.glides) if (goal >= g.a && goal <= g.b && y > g.a - 40 && y < g.b + 40) return 70; return 13 },
     at(W, S, y, dt) { W.y = y; const i = L.stopAt(y); if (i !== stop) { stop = i; W.flock.use(AWAKE[i]) } isOut = y >= swap; (isOut ? K2 : K1).at(y, S); if (!isOut) inside.glide(S, y); else outside.glide(S, y);
-      isIn = !isOut && y > L.top[EXP] && (S.z < 80.5 || y > L.a[EXP]); nearDoor = !isOut && y >= L.p(CLOSE, .72); W.inside = isIn; birds.at(S, y, isOut, isIn); W.near = nearDoor;
+      isIn = !isOut && y > L.top[EXP] && (S.z < 80.5 || y > L.a[EXP]); nearDoor = !isOut && y >= L.p(CLOSE, .50) /* from far up the room is there under the birds; they make way in birds.js, so nothing jumps */; W.inside = isIn; birds.at(S, y, isOut, isIn); W.near = nearDoor;
       S.blades = isIn ? 0 : 1 - ss(S.y, 14, 22); W.cam.near = clamp(S.y * .04, .05, 6); W.cam.far = Math.max(260, S.y * 3.2); for (let k = 0; k < outdoor.length; k++) outdoor[k].visible = !isIn;
       const fl = storm.at(S, y, dt); weather.frame(S, y, dt, isOut, isIn, nearDoor, fl, (storm.hit.x - S.x) / 9); W.chicks.U.uHaze.value = W.U.uHaze.value;
       rolled = 0; if (y < L.top[ABOUT] + L.H) { rolled = field.at(S, y) } if (y < L.top[ABOUT]) field.paint(); else for (let k = 0; k < 6; k++) W.U.uPaintOn.value[k] = 0; inside.at(S, y, isOut, isIn, nearDoor); outside.at(S, y, dt, isOut);

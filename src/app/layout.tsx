@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { RefTracker } from "./components/Track";
+import PageWait from "./components/Loading/PageWait";
 import { siteUrl } from "@/content/site";
 
 const description =
@@ -40,6 +41,7 @@ export default function RootLayout({
             Always the production script: the development one is loaded from another site. */}
         <Analytics mode="production" />
         <RefTracker />
+        <PageWait />
       </body>
     </html>
   );

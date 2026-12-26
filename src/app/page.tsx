@@ -2,6 +2,7 @@ import "@/farm/home.css";
 import page from "@/farm/page.mjs";
 import { STOPS, lengths } from "@/farm/layout.js";
 import FarmLoader from "./components/FarmLoader";
+import Loading from "./components/Loading";
 import { profile, siteUrl } from "@/content/site";
 
 // The front page. All words come from src/farm/words.mjs and are in this document as plain HTML.
@@ -62,6 +63,7 @@ export default function Home() {
       </noscript>
       <div id="still" className="fx" />
       <div style={{ display: "contents" }} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: html }} />
+      <Loading />
       <FarmLoader />
     </>
   );

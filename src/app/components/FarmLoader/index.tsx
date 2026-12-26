@@ -22,14 +22,46 @@ async function plain() {
   addEventListener("resize", fitCode);
 }
 
+// The loading sign: a third for the engine, a sixth for each of its three pictures, the rest when the farm is drawn.
+// "mid": whoever is already below the first words sees no words yet, so there the sign stands in the middle.
+function sign() {
+  const el = document.getElementById("load"), root = document.documentElement;
+  if (!el) return () => {};
+  const have = new Set<string>();
+  let engine = false;
+  const draw = () => {
+    const p = 0.1 + (engine ? 0.35 : 0) + have.size * 0.15;
+    el.style.setProperty("--p", String(p));
+    el.dataset.step = String(Math.min(3, Math.floor(p * 4)));
+  };
+  const place = () => el.classList.toggle("mid", scrollY > innerHeight * 0.5);
+  const seen = new PerformanceObserver((list) => {
+    for (const e of list.getEntries()) { const m = /\/farm\/(hill|sky|tree)/.exec(e.name); if (m) have.add(m[1]); }
+    draw();
+  });
+  const end = () => {
+    if (root.classList.contains("farm") && !root.classList.contains("live")) return;
+    el.style.setProperty("--p", "1"); el.dataset.step = "3";
+    seen.disconnect(); state.disconnect(); removeEventListener("scroll", place);
+  };
+  const state = new MutationObserver(end);
+  seen.observe({ type: "resource", buffered: true });
+  state.observe(root, { attributes: true, attributeFilter: ["class"] });
+  addEventListener("scroll", place, { passive: true });
+  place(); draw(); end();
+  return () => { engine = true; draw(); };
+}
+
 async function start() {
   const root = document.documentElement;
   if (!root.classList.contains("farm")) return plain();
   const pic = (name: string) => `/farm/${name}.webp`;
   window.A = { hill: pic("hill"), hill2: pic("hill@2"), sky: pic("sky"), sky2: pic("sky@2"), tree: pic("tree"), tree2: pic("tree@2") };
+  const engineHere = sign();
   try {
     await import("@/farm/main.js"); // starts by itself, and does nothing but the puzzle if class="farm" is gone meanwhile
     window.FARM_CODE = true;
+    engineHere();
   } catch {
     root.classList.remove("farm");
     await plain();

@@ -92,11 +92,11 @@ export const caseStudies: CaseStudy[] = [
     approach:
       "A tested, recorded delivery process I built, with my sign-off at each step and evidence behind every change.",
     result:
-      "About 4x my old weekly output: 200+ tickets in 4 months. Each one now spans API, web and often mobile, with every case on recording.",
+      "About 4x my old weekly output: 200+ tickets in 4 months. Each one spanned API, web and often mobile, with every case on recording.",
     stack: ["Claude Code", "Playwright", "PostgreSQL"],
     points: [
       "Before: about one API ticket every 2-3 days, most of it spent testing my own work.",
-      "Now: one ticket covers the API, the web app and often mobile.",
+      "After: one ticket covered the API, the web app and often mobile.",
       "A person signs off at each step.",
       "Every change leaves tests and a recording of each case behind.",
     ],

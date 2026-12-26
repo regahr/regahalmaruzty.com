@@ -21,7 +21,7 @@ export const CASES = [
   ["payments · backend", "Backends that never double-charge", "100% data integrity across production migrations, each one validated by a parallel run before cutover. Zero-downtime releases.", "NestJS · PostgreSQL · Redis · NSQ", "never-double-charge"], // N4
   ["fintech · lead · 2021-2025", "A business banking platform from an empty repo", "Production in 12 months, 100+ SMEs onboarded, team grown to 10.", "Next.js · Node · MongoDB · AWS · Nium", "business-banking-platform"],
   ["banking · architect", "White-label mobile banking", "Shipped for 2 enterprise banks.", "FeathersJS · Kotlin · Kafka", "white-label-mobile-banking"],
-  ["delivery · process · 2026", "Shipping full-stack tickets 4x faster", "About 4x my old weekly output: 200+ tickets in 4 months. Each one now spans API, web and often mobile, with every case on recording.", "Claude Code · Playwright · PostgreSQL", "shipping-faster"],
+  ["delivery · process · 2026", "Shipping full-stack tickets 4x faster", "About 4x my old weekly output: 200+ tickets in 4 months. Each one spanned API, web and often mobile, with every case on recording.", "Claude Code · Playwright · PostgreSQL", "shipping-faster"],
   ["internal tools", "Ops answers \"what happened?\" without an engineer", "Operations and Customer Success reach a conclusion on their own.", "Retool · PostgreSQL · REST", "ops-without-an-engineer"]]; // N5
 export const PROJ = [
   ["~/regahr/hierarchical-locations-api", "Hierarchical Locations API", "REST API for infinitely nested location trees, with automatic parent detection and recursive reads.", "NestJS · Prisma · PostgreSQL", "code →", GIT + "/hierarchical-locations-api"],

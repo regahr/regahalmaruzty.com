@@ -1,0 +1,10 @@
+// The nest at the end: a bowl woven from hundreds of straws, soft inside, a few small feathers.
+import * as T from "three"; import { block, pipe, turned, sheet, at, join, stuffMat, STRAW, PAPER } from "./stuff.js"; import { rng } from "./util.js";
+export const createNest = (W, x, z, s) => { const L = [], r = rng(9), tone = () => { const k = .82 + r() * .34; return r() < .18 ? [.70 * k, .50 * k, .25 * k] : r() < .3 ? [1.0 * k, .87 * k, .56 * k] : [.95 * k, .74 * k, .37 * k] };
+  L.push(turned([[.0, .035], [.17, .040], [.215, .075], [.235, .125], [.262, .150], [.300, .140], [.325, .095], [.318, .040], [.285, 0]], STRAW, [.80, .60, .29], 0, 0, 0, { seg: 44 }));
+  // long straws that run round the bowl, each a little differently
+  for (let i = 0; i < 74; i++) { const a0 = r() * 6.283, len = .7 + r() * 1.5, v = r() * 6.283, R = .278 + Math.cos(v) * .052, y = .085 + Math.sin(v) * .068, p = []; for (let j = 0; j <= 5; j++) { const a = a0 + len * j / 5, k = R + (r() - .5) * .030; p.push([Math.cos(a) * k, Math.max(.012, y + (r() - .5) * .034), Math.sin(a) * k]) } L.push(pipe(p, .0046 + r() * .0030, STRAW, tone(), { n: 9, seg: 4 })) }
+  // short ends that stick out
+  for (let i = 0; i < 150; i++) { const a = r() * 6.283, R = .235 + r() * .105, l = .08 + r() * .15; L.push(block(.0062, .0050, l, STRAW, tone(), Math.cos(a) * R, .03 + r() * .125, Math.sin(a) * R, { r: 0, ry: -a + (r() - .5) * 1.5, rx: (r() - .5) * .9 })) } for (let i = 0; i < 40; i++) { const a = r() * 6.283, R = .36 + r() * .20; L.push(block(.0062, .0050, .07 + r() * .13, STRAW, tone(), Math.cos(a) * R, .030, Math.sin(a) * R, { r: 0, ry: r() * 6.28 })) }
+  for (const [a, R, h, t] of [[.6, .27, .165, .5], [2.5, .30, .15, 2.2], [4.4, .25, .16, 3.9]]) L.push(...at([sheet(.034, .10, (u, v) => .016 * Math.sin(v * 2.6) + .010 * (u - .5) ** 2 * 40 * .1, PAPER, [1, .95, .74], { nx: 4, ny: 8 })], { x: Math.cos(a) * R, y: h, z: Math.sin(a) * R, rx: -1.2, ry: t }));
+  for (const g of L) g.applyMatrix4(new T.Matrix4().makeScale(1, 1.4, 1)); /* a deep bowl */ const m = new T.Mesh(join(at(L, { x, z, s })), stuffMat(W)); m.renderOrder = 3; m.frustumCulled = false; return m };

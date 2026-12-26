@@ -54,8 +54,9 @@ const CHARTS: Record<ArticleChartId, { caption: string; chart: ReactNode }> = {
 // motion, nothing to press.
 function ChartFigure({ id }: { id: ArticleChartId }) {
   const { caption, chart } = CHARTS[id];
+  // Phones: a little wider than the text, so the small letters in the chart get bigger.
   return (
-    <figure className="mt-8 mb-8">
+    <figure className="mt-8 mb-8 -mx-4 sm:mx-0">
       <div className="max-w-[560px]">{chart}</div>
       <figcaption className="mt-3 font-mono text-[11px] leading-snug text-muted">{caption}</figcaption>
     </figure>
@@ -183,21 +184,16 @@ export default function FlatRateHarnessNote() {
 
   return (
     <>
-      <nav className="sticky top-0 z-10 border-b border-line bg-bg/85 backdrop-blur">
-        <div className="max-w-page mx-auto px-6 h-[60px] flex items-center justify-between font-mono text-sm">
-          <a href="/" className="inline-flex items-center min-h-[44px]">
-            <span className="text-accent">~/</span>rega
-          </a>
-          <a href="/" className="inline-flex items-center min-h-[44px] text-muted hover:text-fg transition-colors">
-            &larr; home
-          </a>
-        </div>
+      <nav className="farmbar">
+        <a href="/" className="inline-flex items-center min-h-[44px]">~/rega</a>
+        <a href="/" className="inline-flex items-center min-h-[44px]">&larr; home</a>
       </nav>
 
+      <div className="hillhead">
       <main className="max-w-page mx-auto px-6 pt-14 md:pt-20 pb-16">
         <article className="max-w-[720px]">
           <p className="font-mono text-[13px] text-accent mb-3">{"// "}note · nov 2026 · 9 min read</p>
-          <h1 className="text-[32px] md:text-[44px] leading-[1.1] font-semibold tracking-tight">{a.title}</h1>
+          <h1 className="text-[32px] md:text-[44px] leading-[1.06] font-semibold tracking-[-0.03em]">{a.title}</h1>
 
           {/* Progress rail: 7 jump links, then the verdict. Wraps on phones, never scrolls the page sideways. */}
           <nav aria-label="Attempts and films" className="mt-8">
@@ -311,6 +307,7 @@ export default function FlatRateHarnessNote() {
           </section>
         </article>
       </main>
+      </div>
 
       <footer className="border-t border-line pt-10 pb-14 font-mono text-[13px] text-muted">
         <div className="max-w-page mx-auto px-6 flex flex-wrap justify-between gap-4">

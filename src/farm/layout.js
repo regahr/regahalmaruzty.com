@@ -1,0 +1,34 @@
+// Measure once. All positions of the page are worked out here, after the fonts are ready and when the window really changes size, never in a frame.
+// A stop i begins at top[i] (pixels of scroll) and is T[i] screens long. Its words stay 0.35 screens longer, under the next stop (see farm.css).
+export const STOPS = ["top", "impact", "how", "about", "close", "experience", "work", "projects", "notes", "stack", "cozzle", "contact"];
+export const [TOP, IMPACT, HOW, ABOUT, CLOSE, EXP, WORK, PROJ, NOTES, STACK, COZZLE, CONTACT] = STOPS.map((_, i) => i);
+export const HOLD = .35, isPhone = (w = innerWidth, h = innerHeight) => w < 760 || w / h <= .8, T35 = 2 * Math.tan(17.5 * Math.PI / 180);
+const LEN = { laptop: [1.1, 1.8, 2.9, 1.7, 1.3, 2.5, 1.2, 1.2, .8, .9, 1.4, 1.5], phone: [1.2, 2.0, 2.9, 1.7, 1.3, 2.5, 1.5, 2.0, .8, .9, 1.4, 1.5] };
+// way in, words at rest, way out, in screens. A card taller than the screen stays as long as you need to glide along it
+const STAY = { [EXP]: [.30, 2.03, .17], [WORK]: [.282, .72, .198], [PROJ]: [.282, .72, .198], [NOTES]: [.28, .384, .136], [STACK]: [.279, .46, .161], [COZZLE]: [.546, .70, .154], [CONTACT]: [.51, .99, 0] }, STAY_P = { [WORK]: [.225, .72, .15], [PROJ]: [.24, .72, .16] }, BACK = .09; // narrow phones: so much longer on the way to refrigerator and board, because the camera first shows the whole upper half from further away
+const REST = { [TOP]: 0, [IMPACT]: [.66 * 1.8, .52], [HOW]: .15 * 2.9, [ABOUT]: .36 * 1.7, [CLOSE]: 0 };
+// long lines wrap on a phone: the field gets as tall as the code in it
+export const fitCode = () => { const ed = document.querySelector("#cozzle textarea"); ed.rows = Math.max(3, ed.value.split("\n").length); while (ed.scrollHeight > ed.clientHeight + 2 && ed.rows < 7) ed.rows++ };
+export const box = el => ({ el, x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight });
+export const lengths = phone => LEN[phone ? "phone" : "laptop"];
+export const createLayout = () => {
+  const $ = q => document.querySelector(q), sec = STOPS.map(s => document.getElementById(s)), probe = document.createElement("i"); probe.id = "probe"; document.body.append(probe);
+  const card = { tv: $(".glass"), fridge: $(".door"), board: $(".board"), book: $(".page"), pan: $(".pan"), sign: $(".sign") }, OF = { tv: EXP, fridge: WORK, board: PROJ, book: NOTES, pan: STACK, sign: COZZLE };
+  const L = { sec, card, OF, top: new Float64Array(12), T: new Float64Array(12), rest: new Float64Array(12), a: new Float64Array(12), b: new Float64Array(12), over: { tv: 0, fridge: 0, board: 0, book: 0, pan: 0, sign: 0 }, r: {}, W: 0, H: 0, CH: 0, phone: false, small: false, calm: false, end: 0, pEnd: 0, PT: new Float64Array(12), pTop: new Float64Array(12), views: STOPS.map(() => null), here: { y: 0, i: 0, k: 0 },
+    // share f of a stop's own scroll -> pixels
+    p: (i, f) => L.top[i] + L.T[i] * L.H * f,
+    // e: an engine canvas. H is the small screen height (address bar in), CH what the canvas covers
+    measure(cv) { L.W = innerWidth; L.H = probe.offsetHeight; L.CH = Math.max(L.H, cv.clientHeight || 0); const ph = L.phone = isPhone(L.W, L.H), small = L.small = L.W < 760, T = lengths(ph), H = L.H; document.documentElement.classList.toggle("beats", ph || H < 700 || L.W < 1130);
+      fitCode(); for (const k in card) { const r = L.r[k] = box(card[k]), low = k === "pan" ? small ? r.y + card.pan.firstElementChild.offsetTop + card.pan.firstElementChild.offsetHeight : r.y + r.h / 2 + card.pan.firstElementChild.offsetHeight / 2 : r.y + r.h; L.over[k] = k === "tv" ? 0 : Math.max(0, Math.round(low - (H - (k === "fridge" || k === "board" ? (ph ? Math.max(134, Math.round(H * .16)) : 128) : k === "sign" ? 34 : 14)))); if (L.over[k] < 6) L.over[k] = 0 }
+      let y = 0; for (let i = 0; i < 12; i++) { let t = T[i], rest = REST[i] ?? 0; if (Array.isArray(rest)) rest = rest[ph ? 1 : 0]; L.top[i] = y; let st = ph && STAY_P[i] || STAY[i]; if (small && (i === WORK || i === PROJ)) st = [st[0] + BACK, st[1], st[2]]; if (st) { let o = 0; for (const k in OF) if (OF[k] === i) o = L.over[k]; const stay = o ? Math.max(o / H + (i === STACK ? .22 : .10), i === WORK || i === PROJ ? .5 : st[1]) : st[1]; t = st[0] + stay + st[2]; L.a[i] = y + st[0] * H; L.b[i] = y + (st[0] + stay) * H; rest = st[0] + (o ? .02 : i === EXP ? .10 : Math.min(.2, stay * .4)) } L.T[i] = t; L.rest[i] = y + rest * H; y += t * H }
+      L.end = y; pages(); for (let i = 0; i < 12; i++) { sec[i].style.setProperty("--T", L.PT[i].toFixed(4)); sec[i].style.setProperty("--R", ((L.toPage(L.rest[i]) - L.pTop[i]) / H).toFixed(4)) } return L },
+    // how far the page scrolls before a tall card begins to move
+    lead: k => L.H * (L.small && k === "pan" ? .14 : .05),
+    // Normally a place on the page is a place in the farm. With motion off the page is shorter and each stop has one still view (two where its words come in two parts, one for each step and each job), and a tall card scrolls like any paper
+    toPage(y) { if (!L.calm) return y; const i = L.stopAt(y), v = L.views[i], H = L.H, k0 = L.tall(i); if (k0) return L.pTop[i] + H * .16 + Math.max(0, Math.min(L.over[k0], y - L.a[i] - L.lead(k0))); if (!v) return L.pTop[i] + y - L.top[i]; let k = 0; for (let j = 1; j < v.length; j++) if (Math.abs(v[j] - y) < Math.abs(v[k] - y)) k = j; return L.pTop[i] + L.PT[i] * H * (k + (i || k ? .22 : 0)) / v.length },
+    toFarm(s) { const o = L.here; let i = 11; while (i > 0 && s < L.pTop[i]) i--; o.i = i; o.k = 0; const v = L.views[i], H = L.H, d = Math.max(0, s - L.pTop[i]), k0 = L.tall(i); if (k0) o.y = L.a[i] + L.lead(k0) + Math.max(0, Math.min(L.over[k0], d - H * .16)); else if (!v) o.y = L.top[i] + Math.min(d, L.T[i] * H - 1); else { o.k = Math.min(v.length - 1, Math.floor(d / (L.PT[i] * H) * v.length)); o.y = v[o.k] } return o },
+    tall: i => i === WORK && L.over.fridge ? "fridge" : i === PROJ && L.over.board ? "board" : i === NOTES && L.over.book ? "book" : i === STACK && L.over.pan ? "pan" : i === COZZLE && L.over.sign ? "sign" : "",
+    changed(cv) { return L.W !== innerWidth || L.H !== probe.offsetHeight || L.CH !== Math.max(probe.offsetHeight, cv.clientHeight) },
+    stopAt(y) { let i = 11; while (i > 0 && y < L.top[i]) i--; return i } };
+  const pages = () => { const P = L.p, two = document.documentElement.classList.contains("beats"); L.views = L.calm ? [two ? [0, P(TOP, .56)] : [0], L.phone ? [P(IMPACT, .29), P(IMPACT, .60)] : [P(IMPACT, .78)], null, [P(ABOUT, .80)], [P(CLOSE, .62)], null, [L.rest[WORK]], [L.rest[PROJ]], [L.rest[NOTES]], [L.rest[STACK]], [L.rest[COZZLE]], [P(CONTACT, .985)]] : STOPS.map(() => null); let y = 0; for (let i = 0; i < 12; i++) { const k = L.calm && L.tall(i), v = L.views[i]; L.PT[i] = k ? .16 + L.over[k] / L.H + .34 : v ? i === CLOSE ? .7 : .45 + .45 * v.length : L.T[i]; L.pTop[i] = L.calm ? y : L.top[i]; y += L.PT[i] * L.H } L.pEnd = L.calm ? y : L.end };
+  return L };

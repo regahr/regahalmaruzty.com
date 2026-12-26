@@ -35,8 +35,6 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 }
 
 const chip = "font-mono text-xs px-2 py-[3px] border border-line rounded-md text-muted";
-const btn =
-  "lift inline-flex items-center gap-2 min-h-[44px] px-[18px] rounded-lg font-mono text-sm border transition-[border-color,transform,filter] duration-[160ms] ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-px active:scale-[0.97]";
 
 export default function CaseStudyPage({ params }: { params: { slug: string } }) {
   const i = caseStudies.findIndex((c) => c.slug === params.slug);
@@ -75,28 +73,25 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <nav className="sticky top-0 z-10 border-b border-line bg-bg/85 backdrop-blur">
-        <div className="max-w-page mx-auto px-6 h-[60px] flex items-center justify-between font-mono text-sm">
-          <a href="/">
-            <span className="text-accent">~/</span>rega
+      <nav className="farmbar">
+        <a href="/" className="inline-flex items-center min-h-[44px]">~/rega</a>
+        <div className="flex items-center gap-4 sm:gap-6">
+          <a href="/#work" className="inline-flex items-center min-h-[44px]">
+            &larr; <span className="hidden sm:inline">&nbsp;all case studies</span><span className="sm:hidden">&nbsp;work</span>
           </a>
-          <div className="flex items-center gap-5 text-[13px]">
-            <a href="/#work" className="inline-flex items-center min-h-[44px] text-muted hover:text-fg transition-colors">
-              &larr; <span className="hidden sm:inline">&nbsp;all case studies</span><span className="sm:hidden">&nbsp;work</span>
-            </a>
-            <TrackedLink kind="email" from={`case-${c.slug}-nav`} href={`mailto:${profile.email}`} className="inline-flex items-center min-h-[44px] text-accent hover:underline underline-offset-4">
-              email me
-            </TrackedLink>
-          </div>
+          <TrackedLink kind="email" from={`case-${c.slug}-nav`} href={`mailto:${profile.email}`} className="btn btn-o btn-s">
+            email me
+          </TrackedLink>
         </div>
       </nav>
 
+      <div className="hillhead">
       <main className="max-w-page mx-auto px-6 pt-14 md:pt-20 pb-16">
         <article className="max-w-[720px]">
           <p className="font-mono text-[13px] text-accent mb-3">
             {"// "}case study {String(i + 1).padStart(2, "0")}/{String(caseStudies.length).padStart(2, "0")} · {c.meta}
           </p>
-          <h1 className="text-[32px] md:text-[44px] leading-[1.1] font-semibold tracking-tight">{c.title}</h1>
+          <h1 className="text-[32px] md:text-[44px] leading-[1.06] font-semibold tracking-[-0.03em]">{c.title}</h1>
           {/* The result leads: a hiring manager arriving from a link sees the outcome first. */}
           <div className="mt-7 border-l-2 border-accent pl-4 sm:pl-5">
             <p className="font-mono text-xs text-accent mb-1.5">result</p>
@@ -143,10 +138,10 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
           )}
 
           <div className="mt-12 flex flex-wrap gap-3">
-            <TrackedLink kind="email" from={`case-${c.slug}`} href={`mailto:${profile.email}`} className={`${btn} bg-accent text-on-accent border-accent font-medium hover:brightness-110`}>
+            <TrackedLink kind="email" from={`case-${c.slug}`} href={`mailto:${profile.email}`} className="btn btn-y">
               Talk about this work
             </TrackedLink>
-            <TrackedLink kind="cv" from={`case-${c.slug}`} href={profile.cv} download className={`${btn} border-line hover:border-muted`}>
+            <TrackedLink kind="cv" from={`case-${c.slug}`} href={profile.cv} download className="btn btn-o">
               Download CV
             </TrackedLink>
           </div>
@@ -163,6 +158,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
           </a>
         </nav>
       </main>
+      </div>
 
       <footer className="border-t border-line pt-10 pb-14 font-mono text-[13px] text-muted">
         <div className="max-w-page mx-auto px-6 flex flex-wrap justify-between gap-4">

@@ -59,7 +59,7 @@ export function CacheShare() {
       </text>
       <g clipPath="url(#chart-cache-share-bar)">
         <rect x={0} y={16} width={cacheW} height={18} className="fill-accent" />
-        <rect x={cacheW} y={16} width={W - cacheW} height={18} className="fill-muted" />
+        <rect x={cacheW} y={16} width={W - cacheW} height={18} className="fill-bar" />
       </g>
       <text x={8} y={29} className="fill-on-accent">
         87.9% cache read
@@ -93,7 +93,7 @@ export function BaseReread() {
       </text>
       <g clipPath="url(#chart-base-reread-bar)">
         <rect x={0} y={16} width={baseW} height={18} className="fill-accent" />
-        <rect x={baseW} y={16} width={W - baseW} height={18} className="fill-muted" />
+        <rect x={baseW} y={16} width={W - baseW} height={18} className="fill-bar" />
       </g>
       <text x={8} y={29} className="fill-on-accent">
         60% the same 32.5K base
@@ -128,7 +128,7 @@ export function CallsPerMessage() {
       <text x={W} y={148} textAnchor="end" className="fill-muted" fontSize={9}>
         - - - median before: 13
       </text>
-      <rect x={72} y={base - before} width={56} height={before} rx={3} className="fill-muted" />
+      <rect x={72} y={base - before} width={56} height={before} rx={3} className="fill-bar" />
       <rect x={212} y={base - after} width={56} height={after} rx={3} className="fill-accent" />
       <text x={100} y={base - before - 6} textAnchor="middle" className="fill-fg">
         22.5
@@ -202,7 +202,7 @@ export function BatchingLadder() {
                 ))}
               </>
             ) : (
-              <rect x={0} y={barY} width={barW} height={14} rx={3} className="fill-muted" />
+              <rect x={0} y={barY} width={barW} height={14} rx={3} className="fill-bar" />
             )}
             <text x={barW + 6} y={barY + 11} className="fill-fg" fontSize={9}>
               {r.value}%
@@ -237,7 +237,7 @@ export function PermissionCover() {
         judge timeouts in one day, before
       </text>
       {[0, 1, 2, 3].map((k) => (
-        <rect key={k} x={k * 22} y={16} width={16} height={16} rx={3} className="fill-muted" />
+        <rect key={k} x={k * 22} y={16} width={16} height={16} rx={3} className="fill-bar" />
       ))}
       <text x={96} y={28} className="fill-fg" fontSize={9}>
         4
@@ -311,7 +311,7 @@ export function PluginCost() {
             <text x={0} y={t} className="fill-muted" fontSize={9}>
               {r.label}
             </text>
-            <rect x={0} y={barY} width={r.width} height={14} rx={3} className="fill-muted" />
+            <rect x={0} y={barY} width={r.width} height={14} rx={3} className="fill-bar" />
             <text x={r.width + 6} y={barY + 11} className="fill-fg" fontSize={9}>
               {r.value}
             </text>
@@ -401,7 +401,7 @@ export function DelegationProbes() {
               width={44}
               height={beforeH}
               rx={3}
-              className="fill-muted"
+              className="fill-bar"
             />
             <rect
               x={g.centre + 4}
@@ -495,12 +495,12 @@ export function TheNight() {
         const x = xOf(i);
         const h = d.v * scale;
         if (d.v === 0) {
-          return <rect key={d.h} x={x} y={base - 2} width={barW} height={2} className="fill-muted" />;
+          return <rect key={d.h} x={x} y={base - 2} width={barW} height={2} className="fill-bar" />;
         }
         const accent = d.v === peak;
         return (
           <g key={d.h}>
-            <rect x={x} y={base - h} width={barW} height={h} rx={3} className={accent ? "fill-accent" : "fill-muted"} />
+            <rect x={x} y={base - h} width={barW} height={h} rx={3} className={accent ? "fill-accent" : "fill-bar"} />
             <text x={x + barW / 2} y={base - h - 4} textAnchor="middle" className={accent ? "fill-accent" : "fill-fg"} fontSize={8}>
               {d.v}
             </text>

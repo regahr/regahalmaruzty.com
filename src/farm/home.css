@@ -1,0 +1,8 @@
+/* The front page: the plain page for everybody, the farm laid over it (never on paper). plain.css and farm.css are the draft's own files. */
+@import "./plain.css";
+@import "./farm.css" not print;
+
+/* The engine knows the two letter families as P and J (words painted into the scene). Same files as the other pages. */
+@font-face { font-family: P; src: url("../app/fonts/Parkinsans[wght].ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: J; src: url("../app/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+:root { --still: url("/farm/still.webp"); --stillP: url("/farm/stillP.webp"); }

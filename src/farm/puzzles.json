@@ -1,0 +1,107 @@
+{
+ "pickOfTheDay": "sum of the character codes of the date YYYY-MM-DD (UTC), modulo 10",
+ "lines": {
+  "right": "✓ correct. nice.",
+  "wrong": "✗ got A, expected B",
+  "error": "✗ syntax or runtime error. check your code.",
+  "hint": "hint: ...",
+  "noMoreHints": "no more hints today.",
+  "hints": 3
+ },
+ "puzzles": [
+  {
+   "description": "Fix the following function to return the sum of an array of numbers",
+   "code": "function sumArray(arr) {\n        return arr.map((arr) => arr+arr);\n      }",
+   "expectedOutput": 15,
+   "testInput": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "hint": "Use the reduce method to sum the elements."
+  },
+  {
+   "description": "Fix the following function to return the maximum number in an array",
+   "code": "function maxArray(arr) {\n        return arr[arr.length - 1];\n      }",
+   "expectedOutput": 5,
+   "testInput": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "hint": "Consider using the Math.max function."
+  },
+  {
+   "description": "Fix the following function to return the minimum number in an array",
+   "code": "function minArray(arr) {\n        return arr[0]);\n      }",
+   "expectedOutput": 1,
+   "testInput": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "hint": "Use the Math.min function to find the minimum number."
+  },
+  {
+   "description": "Fix the following function to reverse a string",
+   "code": "function reverseString(str) {\n        return str;\n      }",
+   "expectedOutput": "edcba",
+   "testInput": "abcde",
+   "hint": "Think about how to manipulate strings."
+  },
+  {
+   "description": "Fix the following function to check if a number is even",
+   "code": "function isEven(num) {\n        return num && 2 === 0;\n      }",
+   "expectedOutput": true,
+   "testInput": 4,
+   "hint": "Use the modulo operator to check if a number is even."
+  },
+  {
+   "description": "Fix the following function to count the vowels in a string",
+   "code": "function countVowels(str) {\n        return str.match(/[aeiou]/gi).length;\n      }",
+   "expectedOutput": 3,
+   "testInput": "hello world",
+   "hint": "Use the match method to find vowels in a string."
+  },
+  {
+   "description": "Fix the following function to calculate the average of an array of numbers",
+   "code": "function average(arr) {\n        return arr[0] + arr[1] + arr[3] / 3;\n      }",
+   "expectedOutput": 3,
+   "testInput": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "hint": "Use the reduce method to calculate the average."
+  },
+  {
+   "description": "Fix the following function to check if a number is prime",
+   "code": "function isPrime(num) {\n        return num;\n      }",
+   "expectedOutput": true,
+   "testInput": 7,
+   "hint": "Use a loop to check if a number is prime."
+  },
+  {
+   "description": "Fix the following function to find the square root of a number",
+   "code": "function squareRoot(num) {\n        return num;\n      }",
+   "expectedOutput": 4,
+   "testInput": 16,
+   "hint": "Use the Math.sqrt function to find the square root."
+  },
+  {
+   "description": "Fix the following function to count the number of words in a string",
+   "code": "function countWords(str) {\n        return str.split(' ').length;\n      }",
+   "expectedOutput": 6,
+   "testInput": "Hello world this is a test",
+   "hint": "Use the split method to count words."
+  }
+ ]
+}

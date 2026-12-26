@@ -1,0 +1,12 @@
+// Words to things. The CSS places a block of words (a card); the thing behind it is as big as its words, and the camera is worked out so that it sits exactly behind them.
+import * as T from "three"; import { T35, HOLD } from "./layout.js"; import { ss } from "./engine/util.js"; import { show } from "./engine/labels.js";
+// camera in front of an upright face (dy = pixels glided down along it), and straight above a face on the ground
+export const front = (W, r, f, dy = 0) => { const ppu = r.w / f.w; return { x: f.x - (r.x + r.w / 2 - W.W / 2) / ppu, y: f.y + (r.y - dy + r.h / 2 - W.H / 2) / ppu, z: f.z + W.H / (T35 * ppu), pitch: 0, yaw: 0, fov: 35 } };
+export const above = (W, r, f, dy = 0) => { const ppu = r.w / f.w; return { x: f.x - (r.x + r.w / 2 - W.W / 2) / ppu, y: f.y + W.H / (T35 * ppu), z: f.z - (r.y - dy + r.h / 2 - W.H / 2) / ppu, pitch: -Math.PI / 2, yaw: 0, fov: 35 } };
+const v = new T.Vector3;
+// a card follows the projected middle of its face; at rest it has no transform at all
+export const createCards = (W, list) => { const cards = list.map(([el, r, f, a, b, dn, slow = 0]) => ({ el, f, a, b, dn, slow, ppu: r.w / f.w, cx: r.x + r.w / 2, cy: r.y + r.h / 2, tx: 0, ty: 0, tk: 1 })); for (const c of cards) { c.el.style.transform = "none"; c.el._o = -1 }
+  return (S, y) => { for (let i = 0; i < cards.length; i++) { const c = cards[i], on = y > c.a && y < c.b; let o = 0; if (on) { v.set(c.f.x, c.f.y, c.f.z).project(W.cam); const d = c.dn ? S.y - c.f.y : S.z - c.f.z, off = Math.abs(S.pitch - (c.dn ? -Math.PI / 2 : 0)); o = v.z < 1 && d > .2 ? 1 - ss(off, .02, .22) : 0; if (c.slow) o *= ss(y, c.a, c.a + c.slow); /* words that come up on the glass while you walk in */ if (o > 0) { let k = W.H / (T35 * d) / c.ppu, dx = (v.x * .5 + .5) * W.W - c.cx, dy = (.5 - v.y * .5) * W.H - c.cy; if (Math.abs(k - 1) < .002) { k = 1; dx = Math.round(dx * W.d) / W.d; dy = Math.round(dy * W.d) / W.d; if (Math.abs(dx) < .6) dx = 0; if (Math.abs(dy) < .6) dy = 0 } else { k = Math.round(k * 1e4) / 1e4; dx = Math.round(dx * 10) / 10; dy = Math.round(dy * 10) / 10 }
+        if (dx !== c.tx || dy !== c.ty || k !== c.tk) { c.el.style.transform = k === 1 ? dx || dy ? `translate(${dx}px,${dy}px)` : "none" : `translate(${dx}px,${dy}px) scale(${k})`; c.tx = dx; c.ty = dy; c.tk = k } } }
+      if (!on && (c.tx || c.ty || c.tk !== 1)) { c.el.style.transform = "none"; c.tx = c.ty = 0; c.tk = 1 } show(c.el, o) } } };
+export const until = (L, i) => L.top[i + 1] + L.H * HOLD;

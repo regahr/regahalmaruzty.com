@@ -10,7 +10,7 @@ import { pageview, track } from "@vercel/analytics";
 // that support them. Neither delays the link.
 type Kind = "email" | "cv";
 
-function record(kind: Kind, from: string) {
+export function record(kind: Kind, from: string) {
   try {
     pageview({ route: `/go/${kind}/[from]`, path: `/go/${kind}/${from}` });
     track(`${kind}_click`, { from });
